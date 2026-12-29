@@ -4,6 +4,8 @@ import tiktoken
 from openai import OpenAI
 from dotenv import load_dotenv
 
+from instructions.general import GENERAL_INSTRUCTIONS
+
 
 load_dotenv()
 
@@ -16,6 +18,6 @@ class AIService:
 
 
     def get_response(self, prompt):
-        answer = self.client.responses.create(model=self.model, input=prompt)
+        answer = self.client.responses.create(model=self.model,instructions=GENERAL_INSTRUCTIONS, input=prompt)
 
         return answer.output_text
